@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPECTRE — Phishing Detection</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=
+    DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- NOISE OVERLAY -->
+<div class="noise"></div>
+<!-- AMBIENT ORBS -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+<!-- ══ MAIN APP ══ -->
+<div id="main-app" class="app">
+    <!-- ══ NAVBAR ══ -->
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-mark">
+                <i class="fas fa-shield-alt"></i>
+                <div class="logo-ring"></div>
+            </div>
+            <div class="logo-text">
+                <span class="logo-name">SPECTRE</span>
+                <span class="logo-sub">Phishing Detection</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <span onclick="showView('home')" data-view="home" class="nav-item active">
+                <i class="fas fa-home"></i> Home
+            </span>
+            <span onclick="showView('input')" data-view="input" class="nav-item">
+                <i class="fas fa-crosshairs"></i> Scan
+            </span>
+            <span onclick="showView('history')" data-view="history" class="nav-item">
+                <i class="fas fa-database"></i> History
+            </span>
+            <span onclick="showView('analytics')" data-view="analytics" class="nav-item">
+                <i class="fas fa-chart-line"></i> Analytics
+            </span>
+        </div>
+
+
+    </nav>
+
+    <!-- ══ HOME VIEW ══ -->
+    <div id="home-view" class="view active">
+        <div class="hero">
+            <div class="hero-left">
+                <div class="badge-chip">
+                    <span class="chip-dot"></span>
+                    THREAT INTELLIGENCE SYSTEM
+                </div>
+                <h1 class="hero-title">
+                    Hunt Threats.<br>
+                    <span class="gradient-text">Before They</span><br>
+                    Hunt You.
+                </h1>
+                <p class="hero-sub">
+                    SPECTRE uses adaptive ML models to detect phishing URLs and emails
+                    with surgical precision — before damage is done.
+                </p>
+                <div class="hero-cta">
+                    <button class="btn-primary" onclick="showView('input')">
+                        <span>Launch Scanner</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <div class="status-indicator">
+                        <span class="pulse-dot"></span>
+                        <span class="status-text">All systems operational</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="orbit-system">
+                    <div class="orbit orbit-3"></div>
+                    <div class="orbit orbit-2"></div>
+                    <div class="orbit orbit-1"></div>
+                    <div class="core-shield">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="orbit-dot dot-a"></div>
+                    <div class="orbit-dot dot-b"></div>
+                    <div class="orbit-dot dot-c"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feat-card">
+                <div class="feat-icon"><i class="fas fa-brain"></i></div>
+                <div class="feat-content">
+                    <div class="feat-tag">01 — DETECTION</div>
+                    <h3>Neural Pattern Analysis</h3>
+                    <p>Identifies obfuscated URLs, lookalike domains, and suspicious 
+                        email structures with deep heuristic scanning.</p>
+                </div>
+                <div class="feat-glow"></div>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><i class="fas fa-gauge-high"></i></div>
+                <div class="feat-content">
+                    <div class="feat-tag">02 — SCORING</div>
+                    <h3>Threat Probability Engine</h3>
+                    <p>Delivers a precise risk percentage — not just safe or unsafe.
+                         Understand the exact severity of every threat.</p>
+                </div>
+                <div class="feat-glow"></div>
+            </div>
+            <div class="feat-card">
+                <div class="feat-icon"><i class="fas fa-satellite-dish"></i></div>
+                <div class="feat-content">
+                    <div class="feat-tag">03 — INTELLIGENCE</div>
+                    <h3>Rule-Based Detection Engine</h3>
+                    <p>Detects phishing threats using predefined security rules and URL
+                         pattern analysis to identify suspicious activities.</p>
+                </div>
+                <div class="feat-glow"></div>
+            </div>
+        </div>
+    </div>
+    <!-- ══ SCAN VIEW ══ -->
+    <div id="input-view" class="view">
+        <div class="scan-wrapper">
+            <div class="scan-top">
+                <div class="badge-chip">
+                    <span class="chip-dot"></span> SCANNER ACTIVE
+                </div>
+                <h2 class="view-title">Analyze Target</h2>
+                <p class="view-sub">Enter a URL, email address, 
+                    or domain to begin threat analysis</p>
+            </div>
+            <div class="scan-card">
+                <!-- Type detector row -->
+                <div class="type-detector">
+                    <label class="field-label">
+                        <i class="fas fa-terminal"></i> TARGET INPUT
+                    </label>
+                    <span id="detected-type" class="detected-type"></span>
+                </div>
+                <!-- Input with inline clear button -->
+                <div class="input-shell">
+                    <input type="text" id="scan-input"
+                        placeholder="https://suspicious-site.com or phish@mail.com"
+                        autocomplete="off"
+                        oninput="handleScanInputChange(this.value)" />
+                    <button class="input-clear-btn" id="input-clear-btn" onclick="clearScanInput()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div class="input-line"></div>
+                </div> 
+                <!-- Quick-paste pills -->
+                <div class="quick-paste-strip">
+                    <span class="qp-label">Try:</span>
+                    <button 
+                    class="qp-pill" onclick="pasteExample('https://paypa1-login.secure-verify.com/auth')">
+                    Phishing URL</button>
+                    <button 
+                    class="qp-pill" onclick="pasteExample('support@microsoft-helpdesk-verify.net')">
+                    Suspicious Email</button>
+                    <button class="qp-pill" onclick="pasteExample('https://google.com')">Safe URL</button>
+                </div>
+                <!-- Scan button -->
+                <button class="btn-scan" id="scan-btn" onclick="processScan()">
+                    <span id="scan-btn-text">
+                        <i class="fas fa-crosshairs"></i>&nbsp; Execute Scan
+                    </span>
+                    <div class="btn-shimmer"></div>
+                </button>
+                <!-- Stage animation shown while scanning -->
+                <div class="scan-stages" id="scan-stages">
+                    <div class="stage-row" id="stage-1">
+                        <div class="stage-icon"><i class="fas fa-circle-notch"></i></div>
+                        <span>Resolving target &amp; validating format…</span>
+                    </div>
+                    <div class="stage-row" id="stage-2">
+                        <div class="stage-icon"><i class="fas fa-circle-notch"></i></div>
+                        <span>Querying domain reputation databases…</span>
+                    </div>
+                    <div class="stage-row" id="stage-3">
+                        <div class="stage-icon"><i class="fas fa-circle-notch"></i></div>
+                        <span>Running ML heuristic analysis…</span>
+                    </div>
+                    <div class="stage-row" id="stage-4">
+                        <div class="stage-icon"><i class="fas fa-circle-notch"></i></div>
+                        <span>Generating threat probability score…</span>
+                    </div>
+                </div>
+                <p class="scan-note" id="scan-note-text">
+                    <i class="fas fa-circle-info"></i>
+                    Checks heuristic indicators, ML patterns &amp; domain reputation
+                </p>
+                <!-- Indicator checks — populated after scan, hidden initially -->
+                <div class="chk-section" id="chk-section" style="display:none;">
+                    <div class="chk-hdr">
+                        <i class="fas fa-list-check"></i> INDICATOR CHECKS
+                        <span class="chk-hdr-line"></span>
+                    </div>
+                    <div id="chk-body"></div>
+                </div>
+                <!-- Security reference tips (hidden when checks are shown) -->
+                <div class="security-tip-strip" id="tip-strip">
+                    <div class="tip-header">
+                        <i class="fas fa-lightbulb" style="color:var(--warning)"></i>
+                        QUICK REFERENCE
+                    </div>
+                    <div class="tip-cards">
+                        <div class="tip-card">
+                            <i class="fas fa-link"></i>
+                            <p>Watch for misspelled domains like paypa
+                                <strong style="color:var(--danger)">1</strong>.com instead of paypal.com
+                            </p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-at"></i>
+                            <p>Email domains that mismatch the sender name are major red flags</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-lock-open"></i>
+                            <p>HTTP (no S) sites should never receive any credentials or data</p>
+                        </div>
+                        <div class="tip-card">
+                            <i class="fas fa-globe"></i>
+                            <p>secure.bank.attackersite.com tricks you — the real domain is last</p>
+                        </div>
+                    </div>
+                       </div>
+                      </div>
+                   </div>
+               </div>
+
+            <!-- ══ RESULT VIEW ══ -->
+             <div id="result-view" class="view">
+                 <div class="result-wrapper">
+                   <div id="result-card" class="result-card">
+                <!-- Top block: badge + verdict + message -->
+                   <div class="result-top-block">
+                    <div class="result-meta-row">
+                        <div id="result-badge" class="result-badge">
+                            <i id="result-icon" class="fas fa-check-circle"></i>
+                            <span id="result-label">SCAN COMPLETE</span>
+                        </div>
+                        <span class="result-timestamp" id="result-timestamp"></span>
+                    </div>
+                    <div class="result-verdict-row">
+                        <div class="result-verdict-icon" id="result-verdict-icon">
+                            <i class="fas fa-shield-check"></i>
+                        </div>
+                        <div>
+                            <div id="result-verdict" class="result-verdict">SAFE</div>
+                            <div id="result-sublabel" class="result-label">No threats detected</div>
+                        </div>
+                    </div>
+                    <p id="result-msg" class="result-msg"></p>
+                    <!-- Scanned target display -->
+                    <div class="scanned-target">
+                        <i id="scanned-target-icon" class="fas fa-link"></i>
+                        <span id="scanned-target-text"></span>
+                    </div>
+                </div>
+                <!-- Risk meter block -->
+                <div class="risk-block">
+                    <div class="risk-top-row">
+                        <span class="risk-lbl">THREAT PROBABILITY</span>
+                        <span class="risk-num" id="risk-value">0%</span>
+                    </div>
+                    <div class="risk-track">
+                        <div class="risk-bar" id="risk-fill"></div>
+                    </div>
+                    <div class="risk-scale">
+                        <span>LOW (0–29%)</span><span>MEDIUM (30–59%)</span><span>HIGH (60–100%)</span>
+                    </div>
+                </div>
+
+                <!-- Metadata grid: type / level / time / scan# -->
+                <div class="res-meta-grid" id="res-meta-grid" style="display:none;">
+                    <div class="res-meta-cell">
+                        <div class="res-meta-lbl">Input Type</div>
+                        <div class="res-meta-val" id="rc-type">—</div>
+                    </div>
+                    <div class="res-meta-cell">
+                        <div class="res-meta-lbl">Risk Level</div>
+                        <div class="res-meta-val" id="rc-level">—</div>
+                    </div>
+                    <div class="res-meta-cell">
+                        <div class="res-meta-lbl">Scanned At</div>
+                        <div class="res-meta-val" id="rc-time">—</div>
+                    </div>
+                    <div class="res-meta-cell">
+                        <div class="res-meta-lbl">Scan #</div>
+                        <div class="res-meta-val" id="rc-num">—</div>
+                    </div>
+                </div>
+
+                <!-- Threat indicators grid -->
+                <div class="threat-block">
+                    <div class="threat-header">
+                        <i class="fas fa-list-check"></i> THREAT INDICATORS
+                        <span class="chk-hdr-line"></span>
+                    </div>
+                    <div class="threat-grid" id="threat-grid"></div>
+                </div>
+            </div>
+            <div class="result-actions">
+                <button class="btn-secondary" onclick="showView('input')">
+                    <i class="fas fa-redo"></i> New Scan
+                </button>
+                <button class="btn-secondary" onclick="showView('history')">
+                    <i class="fas fa-database"></i> View History
+                </button>
+            </div>
+            <button class="btn-copy-report" onclick="copyReport()">
+                <i class="fas fa-copy"></i> Copy Report Summary
+            </button>
+        </div>
+       </div>
+
+    <!-- ══ HISTORY VIEW ══ -->
+    <div id="history-view" class="view">
+        <div class="history-wrapper">
+            <div class="history-header">
+                <div>
+                    <h2 class="view-title">Scan History</h2>
+                    <p class="view-sub">All previous threat analysis records</p>
+                </div>
+                <div class="record-badge" id="history-count">0 RECORDS</div>
+            </div>
+            <div class="table-shell">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TARGET</th>
+                            <th>STATUS</th>
+                            <th>RISK LEVEL</th>
+                            <th>TIMESTAMP</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body">
+                        <tr>
+                            <td colspan="4" class="empty-row">
+                                <i class="fas fa-database"></i>
+                                <span>No scan records found</span>
+                            </td>
+                        </tr>
+                      </tbody>
+                   </table>
+                </div>
+               </div>
+        </div>
+
+    <!-- ══ ANALYTICS VIEW ══ -->
+    <div id="analytics-view" class="view">
+        <div class="analytics-wrapper">
+            <div class="analytics-header">
+                <div>
+                    <h2 class="view-title">Analytics Dashboard</h2>
+                    <p class="view-sub">Visualized scan data and threat distribution</p>
+                </div>
+            </div>
+            <!-- Empty state -->
+            <div id="analytics-empty" style="display:flex; flex-direction:column; align-items:center;
+             justify-content:center; padding:80px 20px; gap:16px;">
+                <i class="fas fa-chart-line" style="font-size:40px; color:var(--border-lit);"></i>
+                <p style="font-family:var(--font-mono); font-size:12px; letter-spacing:2px; 
+                text-transform:uppercase; color:var(--text-dim);">No scan data yet — run a scan first</p>
+            </div>
+            <div id="scan-graph-module" class="charts-grid" style="display:none;">
+                <div class="chart-card">
+                    <div class="chart-label"><i class="fas fa-chart-pie"></i> Status Distribution</div>
+                    <div class="chart-area"><canvas id="statusChart"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-label"><i class="fas fa-circle-half-stroke"></i> Risk Breakdown</div>
+                    <div class="chart-area"><canvas id="riskChart"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-label"><i class="fas fa-wave-square"></i> Scan Trend</div>
+                    <div class="chart-area"><canvas id="statusBar"></canvas></div>
+                </div>
+                <div class="chart-card">
+                    <div class="chart-label"><i class="fas fa-chart-bar"></i> Risk Distribution</div>
+                    <div class="chart-area"><canvas id="riskBar"></canvas></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /.app -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
